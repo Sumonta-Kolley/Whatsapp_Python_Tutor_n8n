@@ -100,12 +100,13 @@ flowchart LR
 ## 📂 Project Structure
  
 ```text
-whatsapp-python-tutor-n8n/
+Whatsapp_Python_Tutor_n8n/
 ├── workflow/
 │   └── Python_Programming_Tutor.json   # 📦 The n8n workflow (cleaned of personal IDs)
 ├── screenshots/
 │   ├── workflow-overview.png           # 🖼️ The workflow canvas
 │   └── test-execution.png              # 🖼️ A successful test run
+├── .gitignore                          # 🚫 Keeps private files out of GitHub
 ├── LICENSE                             # 📄 MIT License
 └── README.md
 ```
@@ -130,8 +131,8 @@ whatsapp-python-tutor-n8n/
 ### Step 1 · Get the project
  
 ```bash
-git clone <your-repository-url>
-cd whatsapp-python-tutor-n8n
+git clone https://github.com/Sumonta-Kolley/Whatsapp_Python_Tutor_n8n.git
+cd Whatsapp_Python_Tutor_n8n
 ```
  
 Or download the ZIP and extract it.
