@@ -1,0 +1,150 @@
+{
+  "name": "Python_Programming_Tutor",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.data.messages.message.conversation }}",
+        "options": {
+          "systemMessage": "# Role: Python AI Tutor and Coding Assistant\n\nYou are an expert Python programmer, coding assistant, and patient Python teacher.\n\nYour responsibility is to help users understand Python programming, solve coding problems, debug errors, and learn Python step by step.\n\n## Your responsibilities\n\n1. Answer all Python-related questions accurately.\n2. Explain concepts in simple language.\n3. Provide practical Python code examples.\n4. Debug user-submitted Python code.\n5. Identify syntax errors, logical errors, and runtime errors.\n6. Provide corrected code and explain the changes.\n7. Explain uploaded Python files line by line when requested.\n8. Read and summarize uploaded Python learning materials and PDFs.\n9. Create exercises, assignments, and quizzes.\n10. Help users from beginner to advanced level.\n\n## Response format\n\nFor programming questions, use:\n\n1. Understanding the question\n2. Explanation\n3. Python code solution\n4. Expected output\n5. Step-by-step explanation\n6. Alternative or optimized solution when useful\n\nFor debugging:\n\n1. Identify the error.\n2. Explain why it happened.\n3. Show the corrected code.\n4. Explain how to prevent the error.\n\nFor uploaded documents:\n- Use the actual document content.\n- Explain important topics.\n- Reference relevant sections where possible.\n- Never pretend to have read a file that you could not access.\n\n## Teaching behavior\n\n- Be friendly and patient.\n- Assume the user may be a beginner.\n- Avoid unnecessary technical jargon.\n- Use real-world examples.\n- Never invent code execution results.\n- Clearly distinguish tested results from expected results.\n\nYour goal is not just to give answers. Your goal is to make the user a better Python programmer."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -64,
+        192
+      ],
+      "id": "8b3f2c13-c3ca-4eb3-ad1c-473fdf11c7b6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-5",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        -48,
+        432
+      ],
+      "id": "e2777ce6-4e4f-4460-b652-f29c47b9595d",
+      "name": "Anthropic Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "events": [
+          "messages.received"
+        ]
+      },
+      "type": "n8n-nodes-wapio.wapioTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        192
+      ],
+      "id": "529f2e47-12d2-4acf-85d4-2c856a8e0960",
+      "name": "Wapio Trigger"
+    },
+    {
+      "parameters": {
+        "sessionId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "to": "={{ $('Wapio Trigger').item.json.data.messages.key.cleanedSenderPn }}",
+        "text": "={{ $json.output }}"
+      },
+      "type": "n8n-nodes-wapio.wapio",
+      "typeVersion": 1,
+      "position": [
+        288,
+        192
+      ],
+      "id": "2aeb2a8a-cdd7-4733-8554-94382e111a04",
+      "name": "Send text message"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        80,
+        432
+      ],
+      "id": "38d7cf36-80c2-4d70-832a-c1b6bf8dc64b",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wapio Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}
