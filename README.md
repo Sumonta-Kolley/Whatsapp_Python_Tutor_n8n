@@ -68,6 +68,7 @@ flowchart LR
  
 <div align="center">
 <img src="screenshorts/test-execution.png" alt="A successful test run showing the agent's answer about Python dictionaries" width="760" />
+<img src="screenshorts/WhatsApp Image.jpeg"
  
 *A successful test run: "Describe python dict" produced a structured tutorial with a practice exercise.*
 </div>
