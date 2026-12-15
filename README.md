@@ -67,10 +67,12 @@ flowchart LR
 4. **Send text message** delivers the answer back to the same person on WhatsApp.
  
 <div align="center">
-<img src="screenshorts/test-execution.png" alt="A successful test run showing the agent's answer about Python dictionaries" width="760" />
-<img src="screenshorts/WhatsApp Image.jpeg"
- 
-*A successful test run: "Describe python dict" produced a structured tutorial with a practice exercise.*
+  <img src="screenshorts/test-execution.png" alt="A successful test run showing the agent's answer about Python dictionaries" width="64%" />
+  &nbsp;
+  <img src="screenshorts/WhatsApp%20Image.jpeg" alt="WhatsApp chat showing the Python Tutor AI response" width="30%" />
+
+  <br />
+  <em>A successful test run: "Describe python dict" produced a structured tutorial with a practice exercise.</em>
 </div>
  
 ---
