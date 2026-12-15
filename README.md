@@ -10,7 +10,7 @@
 ![AI Agent](https://img.shields.io/badge/AI-Agent%20with%20Memory-6E40C9)
 ![Code](https://img.shields.io/badge/Code-No--Code%20Workflow-2E8B57)
  
-<img src="screenshots/workflow-overview.png" alt="n8n workflow: Wapio trigger, AI agent with Claude and memory, send WhatsApp message" width="760" />
+<img src="screenshorts/workflow-overview.png" alt="n8n workflow: Wapio trigger, AI agent with Claude and memory, send WhatsApp message" width="760" />
  
 </div>
  
