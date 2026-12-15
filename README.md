@@ -67,7 +67,7 @@ flowchart LR
 4. **Send text message** delivers the answer back to the same person on WhatsApp.
  
 <div align="center">
-<img src="screenshots/test-execution.png" alt="A successful test run showing the agent's answer about Python dictionaries" width="760" />
+<img src="screenshorts/test-execution.png" alt="A successful test run showing the agent's answer about Python dictionaries" width="760" />
  
 *A successful test run: "Describe python dict" produced a structured tutorial with a practice exercise.*
 </div>
